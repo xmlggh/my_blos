@@ -1,0 +1,32 @@
+# 构建产物
+public/
+.deploy*/
+
+# 依赖
+node_modules/
+
+# 调试日志
+debug.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 缓存
+.cache/
+*.log
+
+# 主题临时文件
+themes/
+# 如果使用 git submodule 管理主题，删除上面这行
+
+# 环境变量
+.env
+.env.*
