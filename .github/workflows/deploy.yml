@@ -1,9 +1,8 @@
 name: Deploy to GitHub Pages
 
 # ===============================================================
-# GitHub Pages 自动部署（官方推荐方式）
-# 流程: push main → Hexo 构建 → upload-pages-artifact → deploy-pages
-# 要求: Settings → Pages → Source = GitHub Actions
+# 方案: peaceiris/actions-gh-pages → gh-pages 分支
+# 然后 Settings → Pages → Source = Deploy from a branch → gh-pages / (root)
 # ===============================================================
 
 on:
@@ -12,16 +11,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write    # peaceiris 需要 write 才能推新分支
 
 concurrency:
   group: "hexo-pages-build"
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,25 +38,22 @@ jobs:
           npx hexo clean
           npx hexo generate
 
-      - name: Verify build
+      - name: Verify build artifacts
         run: |
-          echo "=== index.html size ==="
-          wc -c public/index.html
-          echo "=== public files ==="
+          echo "=== index.html ==="
+          ls -la public/index.html
+          head -c 200 public/index.html
+          echo ""
+          echo "=== total files ==="
           find public -type f | wc -l
+          echo "=== total size ==="
+          du -sh public
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: ./public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          # 强制全量覆盖，避免上次残留
+          force_orphan: true
