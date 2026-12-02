@@ -3,10 +3,10 @@
 {#  适合放需要在页面加载后执行的代码                              #}
 {# =============================================================== #}
 
-{# ---- 🌊 粒子特效初始化 ---- #}
+{# ---- 🌊 粒子特效（已关闭，改用纯 CSS 星空背景更流畅）---- #}
+{#
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  // 创建粒子 canvas 容器
   var canvas = document.createElement('canvas');
   canvas.id = 'particles-canvas';
   canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;';
@@ -15,13 +15,13 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof particlesJS !== 'undefined') {
     particlesJS('particles-canvas', {
       "particles": {
-        "number": { "value": 80, "density": { "enable": true, "value_area": 900 } },
-        "color": { "value": ["#0ea5e9", "#38bdf8", "#22d3ee", "#ffffff"] },
+        "number": { "value": 35, "density": { "enable": true, "value_area": 900 } },
+        "color": { "value": ["#0ea5e9", "#38bdf8", "#22d3ee"] },
         "shape": { "type": "circle", "stroke": { "width": 0 } },
-        "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
-        "size": { "value": 3, "random": true, "anim": { "enable": true, "speed": 2, "size_min": 0.5, "sync": false } },
-        "line_linked": { "enable": true, "distance": 150, "color": "#0ea5e9", "opacity": 0.25, "width": 1 },
-        "move": { "enable": true, "speed": 1.2, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+        "opacity": { "value": 0.4, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+        "size": { "value": 2.5, "random": true, "anim": { "enable": true, "speed": 2, "size_min": 0.5, "sync": false } },
+        "line_linked": { "enable": true, "distance": 120, "color": "#0ea5e9", "opacity": 0.2, "width": 1 },
+        "move": { "enable": true, "speed": 1, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
       },
       "interactivity": {
         "detect_on": "window",
@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', function() {
           "resize": true
         },
         "modes": {
-          "grab": { "distance": 200, "line_linked": { "opacity": 0.6 } },
-          "push": { "particles_nb": 3 }
+          "grab": { "distance": 180, "line_linked": { "opacity": 0.5 } },
+          "push": { "particles_nb": 2 }
         }
       },
       "retina_detect": true
@@ -40,3 +40,4 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
+#}

@@ -402,30 +402,30 @@ github_banner:
 # ---------------------------------------------------------------
 
 font:
-  enable: true
+  enable: false
   host: https://fonts.googleapis.com
 
   global:
-    external: true
+    external: false
     family: Inter, Helvetica Neue, Helvetica, Arial, sans-serif
     size:
 
   title:
-    external: true
+    external: false
     family: Orbitron, Inter, sans-serif
     size: 1.5
 
   headings:
-    external: true
+    external: false
     family: Inter, Helvetica Neue, Helvetica, Arial, sans-serif
     size:
 
   posts:
-    external: true
+    external: false
     family: Inter, PingFang SC, Microsoft YaHei, sans-serif
 
   codes:
-    external: true
+    external: false
     family: JetBrains Mono, Fira Code, Menlo, Monaco, Consolas, monospace
 
 
@@ -616,10 +616,7 @@ pace:
 # Generate a ribbon in your website with HTML5 canvas.
 # For more information: https://github.com/hustcc/ribbon.js
 canvas_ribbon:
-  enable: true
-  size: 220 # The width of the ribbon
-  alpha: 0.35 # The transparency of the ribbon
-  zIndex: -2 # The display level of the ribbon
+  enable: false
 
 
 # ---------------------------------------------------------------
