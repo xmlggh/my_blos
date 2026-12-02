@@ -23,9 +23,8 @@ Desktop.ini
 .cache/
 *.log
 
-# 主题临时文件
-themes/
-# 如果使用 git submodule 管理主题，删除上面这行
+# 主题目录（直接复制方式需要提交，如果用 submodule 可以忽略）
+# themes/  ← 本项目用直接复制，所以不忽略
 
 # 环境变量
 .env
