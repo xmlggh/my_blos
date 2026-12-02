@@ -1,129 +1,324 @@
 /* =============================================================
- *  自定义美化样式 —— 让首页更好看
+ *  自定义美化样式 —— 科技蓝主题 + 星空 + 终端代码块
  * ============================================================= */
 
-/* ---- 主题色（紫色渐变系，现代感） ---- */
-$theme-color = #6c5ce7
-$theme-light = #a29bfe
-$theme-dark = #5a4bd1
+/* ---- 主题色（科技蓝渐变：电光蓝 → 深空蓝） ---- */
+$theme-color = #0ea5e9
+$theme-light = #38bdf8
+$theme-dark = #0284c7
+$accent-cyan = #22d3ee
+$tech-glow = rgba(14, 165, 233, 0.15)
 
-/* ---- 正文区域：圆角 + 柔和阴影 ---- */
+/* =============================================================
+ *  🌌 星空背景（纯 CSS，性能友好）
+ * ============================================================= */
+body
+  position relative
+
+body::before
+  content ''
+  position fixed
+  top 0
+  left 0
+  width 100%
+  height 100%
+  z-index -1
+  background 'radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 60% 70%, rgba(14,165,233,0.8), transparent), radial-gradient(1.5px 1.5px at 80% 10%, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 40% 90%, rgba(34,211,238,0.9), transparent), radial-gradient(2px 2px at 90% 50%, rgba(255,255,255,0.6), transparent), radial-gradient(1px 1px at 10% 80%, rgba(14,165,233,0.8), transparent), radial-gradient(1.5px 1.5px at 50% 20%, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 70% 40%, rgba(34,211,238,0.7), transparent), radial-gradient(2px 2px at 30% 60%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 100% 100%, rgba(14,165,233,0.6), transparent), linear-gradient(180deg, #f8fafc 0%, #e0f2fe 50%, #f0f9ff 100%)'
+  animation twinkle 8s ease-in-out infinite alternate
+
+@keyframes twinkle
+  0%
+    opacity 0.6
+  100%
+    opacity 1
+
+/* 深色模式星空更明显 */
+[data-theme="dark"] body::before
+  background 'radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 60% 70%, rgba(14,165,233,0.9), transparent), radial-gradient(1.5px 1.5px at 80% 10%, rgba(162,194,255,0.7), transparent), radial-gradient(1px 1px at 40% 90%, rgba(34,211,238,0.8), transparent), radial-gradient(2px 2px at 90% 50%, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 10% 80%, rgba(14,165,233,0.7), transparent), radial-gradient(1.5px 1.5px at 50% 20%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 70% 40%, rgba(34,211,238,0.9), transparent), radial-gradient(2px 2px at 30% 60%, rgba(255,255,255,0.6), transparent), radial-gradient(1px 1px at 100% 100%, rgba(14,165,233,0.8), transparent), linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0c1929 100%)'
+
+/* ---- 正文区域：圆角 + 科技光晕 ---- */
 .main-inner
   border-radius 16px
-  box-shadow 0 4px 24px rgba(108, 92, 231, 0.08)
+  box-shadow 0 4px 32px rgba(14, 165, 233, 0.06), 0 0 0 1px rgba(14, 165, 233, 0.04)
   overflow hidden
   background #fff
 
-/* ---- Mist scheme 顶部导航：毛玻璃效果 ---- */
+/* ---- Mist scheme 顶部导航：毛玻璃 + 底部霓虹线 ---- */
 .header
-  backdrop-filter blur(12px)
-  background rgba(255, 255, 255, 0.85)
-  box-shadow 0 1px 0 rgba(0, 0, 0, 0.04)
-  border-bottom 1px solid rgba(108, 92, 231, 0.08)
+  backdrop-filter blur(16px)
+  background rgba(255, 255, 255, 0.88)
+  box-shadow 0 1px 0 rgba(14, 165, 233, 0.06)
+  border-bottom 1px solid rgba(14, 165, 233, 0.1)
 
-/* ---- 标题：渐变色 ---- */
+.header::after
+  content ''
+  position absolute
+  left 0
+  bottom 0
+  width 100%
+  height 2px
+  background linear-gradient(90deg, transparent, $theme-color, $accent-cyan, $theme-color, transparent)
+  opacity 0.6
+
+/* ---- 导航菜单：悬停霓虹 ---- */
+.menu-item a:hover
+  color $theme-color
+
+.menu-item a::after
+  content ''
+  position absolute
+  bottom -2px
+  left 50%
+  width 0
+  height 2px
+  background $theme-color
+  transition all 0.3s ease
+
+.menu-item a:hover::after
+  width 100%
+  left 0
+
+/* ---- 标题：电光蓝渐变 ---- */
 .article-title a
-  background linear-gradient(135deg, $theme-color 0%, $theme-light 100%)
+  background linear-gradient(135deg, $theme-dark 0%, $theme-color 50%, $accent-cyan 100%)
   -webkit-background-clip text
   -webkit-text-fill-color transparent
   transition all 0.3s ease
 
 .article-title:hover a
-  background linear-gradient(135deg, $theme-dark 0%, $theme-color 100%)
+  background linear-gradient(135deg, $theme-color 0%, $accent-cyan 100%)
   -webkit-background-clip text
   -webkit-text-fill-color transparent
+  filter drop-shadow(0 0 8px rgba(14, 165, 233, 0.3))
 
-/* ---- 文章卡片：悬停上浮效果 ---- */
+/* ---- 文章卡片：科技边框 + 悬停上浮 ---- */
 .article
   transition transform 0.3s ease, box-shadow 0.3s ease
   border-radius 12px
   padding 24px
   margin-bottom 20px
+  position relative
 
 .article:hover
   transform translateY(-4px)
-  box-shadow 0 12px 40px rgba(108, 92, 231, 0.12)
+  box-shadow 0 16px 48px rgba(14, 165, 233, 0.15)
 
-/* ---- 代码块：圆角 ---- */
+/* ---- 代码块：圆角 + 科技蓝边框 ---- */
 pre, .codeblock
   border-radius 10px
   overflow hidden
+  border-left 3px solid $theme-color
+
+/* ---- 引用块：科技蓝边 ---- */
+blockquote
+  border-left 4px solid $theme-color
+  background linear-gradient(90deg, rgba(14, 165, 233, 0.04), transparent)
 
 /* ---- 按钮/链接：统一主题色 ---- */
 .btn
-  background $theme-color
-  border-color $theme-color
+  background linear-gradient(135deg, $theme-color, $theme-dark)
+  border none
+  box-shadow 0 2px 8px rgba(14, 165, 233, 0.25)
+  transition all 0.3s ease
 
 .btn:hover
-  background $theme-dark
-  border-color $theme-dark
+  transform translateY(-1px)
+  box-shadow 0 4px 16px rgba(14, 165, 233, 0.35)
 
 a
   color $theme-color
+  transition color 0.2s ease
 
 a:hover
   color $theme-dark
 
-/* ---- 分类/标签胶囊 ---- */
+/* ---- 分类/标签胶囊：科技蓝 ---- */
 .tag
   display inline-block
-  padding 4px 12px
+  padding 4px 14px
   border-radius 20px
-  background rgba(108, 92, 231, 0.08)
+  background rgba(14, 165, 233, 0.08)
   color $theme-color
   margin-right 6px
   margin-bottom 6px
   font-size 13px
+  font-weight 500
   transition all 0.2s ease
+  border 1px solid rgba(14, 165, 233, 0.15)
 
 .tag:hover
-  background $theme-color
+  background linear-gradient(135deg, $theme-color, $accent-cyan)
   color #fff
+  border-color transparent
+  transform translateY(-1px)
+  box-shadow 0 4px 12px rgba(14, 165, 233, 0.3)
 
-/* ---- 返回顶部按钮：圆形渐变 ---- */
+/* ---- 返回顶部按钮：圆形渐变 + 脉冲光晕 ---- */
 .back-to-top
   width 44px
   height 44px
   border-radius 50%
-  background linear-gradient(135deg, $theme-color, $theme-light)
+  background linear-gradient(135deg, $theme-color, $accent-cyan)
   color #fff
-  box-shadow 0 4px 12px rgba(108, 92, 231, 0.3)
+  box-shadow 0 4px 16px rgba(14, 165, 233, 0.35)
   transition all 0.3s ease
 
 .back-to-top:hover
-  transform translateY(-2px)
-  box-shadow 0 8px 20px rgba(108, 92, 231, 0.4)
+  transform translateY(-2px) scale(1.05)
+  box-shadow 0 8px 28px rgba(14, 165, 233, 0.5)
 
-/* ---- 侧边栏头像：圆形 + 光环 ---- */
+/* ---- 侧边栏头像：圆形 + 科技光环 ---- */
 .site-author-image
   border-radius 50%
-  box-shadow 0 4px 20px rgba(108, 92, 231, 0.25)
-  transition transform 0.4s ease
+  box-shadow 0 0 0 3px rgba(14, 165, 233, 0.15), 0 4px 24px rgba(14, 165, 233, 0.25)
+  transition transform 0.4s ease, box-shadow 0.4s ease
 
 .site-author-image:hover
-  transform scale(1.05) rotate(-3deg)
+  transform scale(1.05)
+  box-shadow 0 0 0 3px rgba(14, 165, 233, 0.3), 0 8px 32px rgba(14, 165, 233, 0.4)
 
-/* ---- 副标题 ---- */
+/* ---- 副标题：科技蓝 ---- */
 .site-subtitle
-  color $theme-light
+  color $theme-color
   font-weight 300
-  letter-spacing 2px
+  letter-spacing 3px
 
-/* ---- 深色模式适配 ---- */
+/* ---- 侧边栏：科技边框 ---- */
+.sidebar-inner
+  border-radius 16px
+  border 1px solid rgba(14, 165, 233, 0.08)
+
+/* ---- 搜索框聚焦 ---- */
+.search-pop-keyword:focus
+  border-color $theme-color
+  box-shadow 0 0 0 3px rgba(14, 165, 233, 0.12)
+
+/* ---- 阅读进度条 ---- */
+pace-line
+  background linear-gradient(90deg, $theme-color, $accent-cyan) !important
+
+/* ---- 深色模式适配（赛博朋克风） ---- */
 [data-theme="dark"]
   .main-inner
-    background #1e1e2e
-    box-shadow 0 4px 24px rgba(0, 0, 0, 0.3)
+    background #0f172a
+    box-shadow 0 4px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(14, 165, 233, 0.08)
 
   .header
-    background rgba(30, 30, 46, 0.85)
+    background rgba(15, 23, 42, 0.9)
 
   .article:hover
-    box-shadow 0 12px 40px rgba(0, 0, 0, 0.2)
+    box-shadow 0 16px 48px rgba(14, 165, 233, 0.15)
 
   .tag
-    background rgba(162, 155, 254, 0.15)
+    background rgba(14, 165, 233, 0.12)
     color $theme-light
+    border-color rgba(14, 165, 233, 0.2)
 
   a
     color $theme-light
+
+/* =============================================================
+ *  💻 终端风格代码块（macOS 红黄绿圆点 + 标题栏）
+ * ============================================================= */
+
+/* ---- Hexo 默认生成的代码块结构：.codeblock > .highlight > pre ---- */
+.codeblock
+  border-radius 12px
+  overflow hidden
+  box-shadow 0 8px 32px rgba(0, 0, 0, 0.12)
+  border 1px solid rgba(14, 165, 233, 0.15)
+  margin-bottom 20px
+  position relative
+
+.codeblock::before
+  content ''
+  display block
+  height 32px
+  background linear-gradient(180deg, rgba(30, 41, 59, 0.06), rgba(30, 41, 59, 0.02))
+  border-bottom 1px solid rgba(14, 165, 233, 0.1)
+  position relative
+
+.codeblock::after
+  content ''
+  position absolute
+  top 10px
+  left 14px
+  width 12px
+  height 12px
+  border-radius 50%
+  background #ff5f57
+  box-shadow 20px 0 0 #febc2e, 40px 0 0 #28c840
+
+/* ---- 代码块正文 ---- */
+.codeblock .highlight pre
+  margin 0
+  padding 16px 20px
+  font-family 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace
+  font-size 14px
+  line-height 1.7
+  background #0d1117
+  color #e6edf3
+  border none
+
+/* ---- 代码块中的行号 ---- */
+.codeblock .gutter
+  background #0d1117
+  border none
+  color rgba(14, 165, 233, 0.4)
+
+.codeblock .gutter pre
+  padding 16px 12px 16px 0
+  font-family 'JetBrains Mono', Menlo, monospace
+  font-size 13px
+  line-height 1.7
+
+/* ---- 代码块高亮颜色调整 ---- */
+.codeblock .keyword    color #ff7b72
+.codeblock .string     color #a5d6ff
+.codeblock .number     color #79c0ff
+.codeblock .comment    color #8b949e !important
+.codeblock .function   color #d2a8ff
+.codeblock .builtin    color #ffa657
+.codeblock .class      color #f0883e
+.codeblock .operator   color #ff7b72
+.codeblock .punctuation color #c9d1d9
+.codeblock .attr       color #7ee787
+.codeblock .tag        color #7ee787
+.codeblock .variable   color #ffa657
+
+/* ---- copy 按钮位置调整（避开红黄绿圆点）---- */
+.codeblock .copy-btn
+  top 6px
+  right 8px
+  background rgba(14, 165, 233, 0.12)
+  border 1px solid rgba(14, 165, 233, 0.2)
+  backdrop-filter blur(4px)
+  z-index 2
+
+/* ---- 语言标签（mac 风格）---- */
+.codeblock .lang-label
+  position absolute
+  top 0
+  right 0
+  padding 6px 14px
+  font-size 12px
+  font-weight 600
+  font-family 'JetBrains Mono', Menlo, monospace
+  color $theme-color
+  background rgba(14, 165, 233, 0.08)
+  border-left 1px solid rgba(14, 165, 233, 0.15)
+  border-bottom 1px solid rgba(14, 165, 233, 0.15)
+  border-bottom-left-radius 8px
+  letter-spacing 1px
+  text-transform uppercase
+
+/* ---- 深色模式代码块适配 ---- */
+[data-theme="dark"]
+  .codeblock
+    box-shadow 0 8px 32px rgba(0, 0, 0, 0.4)
+
+  .codeblock::before
+    background linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01))
+
+  blockquote
+    background linear-gradient(90deg, rgba(14, 165, 233, 0.08), transparent)

@@ -3,11 +3,40 @@
 {#  适合放需要在页面加载后执行的代码                              #}
 {# =============================================================== #}
 
-{# 页面加载完成后执行的自定义 JS #}
-{#
+{# ---- 🌊 粒子特效初始化 ---- #}
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    console.log('Blog loaded ✅');
-  });
+document.addEventListener('DOMContentLoaded', function() {
+  // 创建粒子 canvas 容器
+  var canvas = document.createElement('canvas');
+  canvas.id = 'particles-canvas';
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;';
+  document.body.appendChild(canvas);
+
+  if (typeof particlesJS !== 'undefined') {
+    particlesJS('particles-canvas', {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 900 } },
+        "color": { "value": ["#0ea5e9", "#38bdf8", "#22d3ee", "#ffffff"] },
+        "shape": { "type": "circle", "stroke": { "width": 0 } },
+        "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+        "size": { "value": 3, "random": true, "anim": { "enable": true, "speed": 2, "size_min": 0.5, "sync": false } },
+        "line_linked": { "enable": true, "distance": 150, "color": "#0ea5e9", "opacity": 0.25, "width": 1 },
+        "move": { "enable": true, "speed": 1.2, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+      },
+      "interactivity": {
+        "detect_on": "window",
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "grab": { "distance": 200, "line_linked": { "opacity": 0.6 } },
+          "push": { "particles_nb": 3 }
+        }
+      },
+      "retina_detect": true
+    });
+  }
+});
 </script>
-#}
