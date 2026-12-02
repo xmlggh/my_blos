@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
 # ===============================================================
-# GitHub Pages 自动部署（gh-pages 分支方式，兼容所有 Pages 设置）
-# 流程: push main → 构建 → 推送到 gh-pages 分支 → Pages 自动从 gh-pages 发布
+# GitHub Pages 自动部署（官方推荐方式）
+# 流程: push main → Hexo 构建 → upload-pages-artifact → deploy-pages
+# 要求: Settings → Pages → Source = GitHub Actions
 # ===============================================================
 
 on:
@@ -11,39 +12,54 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write    # ⚠️ 必须是 write，peaceiris 要推 gh-pages 分支
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: "hexo-pages-build"    # 避免和 GitHub 内置 Pages workflow 冲突
-  cancel-in-progress: false    # 不取消正在跑的，排队等它结束
+  group: "hexo-pages-build"
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: 📥 Checkout
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 🟢 Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 
-      - name: 📦 Install dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: 🧹 Clean
-        run: npx hexo clean
+      - name: Clean & Generate
+        run: |
+          npx hexo clean
+          npx hexo generate
 
-      - name: 🔨 Generate static files
-        run: npx hexo generate
+      - name: Verify build
+        run: |
+          echo "=== index.html size ==="
+          wc -c public/index.html
+          echo "=== public files ==="
+          find public -type f | wc -l
 
-      - name: 🚀 Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: gh-pages
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
