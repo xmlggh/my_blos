@@ -1,0 +1,129 @@
+/* =============================================================
+ *  自定义美化样式 —— 让首页更好看
+ * ============================================================= */
+
+/* ---- 主题色（紫色渐变系，现代感） ---- */
+$theme-color = #6c5ce7
+$theme-light = #a29bfe
+$theme-dark = #5a4bd1
+
+/* ---- 正文区域：圆角 + 柔和阴影 ---- */
+.main-inner
+  border-radius 16px
+  box-shadow 0 4px 24px rgba(108, 92, 231, 0.08)
+  overflow hidden
+  background #fff
+
+/* ---- Mist scheme 顶部导航：毛玻璃效果 ---- */
+.header
+  backdrop-filter blur(12px)
+  background rgba(255, 255, 255, 0.85)
+  box-shadow 0 1px 0 rgba(0, 0, 0, 0.04)
+  border-bottom 1px solid rgba(108, 92, 231, 0.08)
+
+/* ---- 标题：渐变色 ---- */
+.article-title a
+  background linear-gradient(135deg, $theme-color 0%, $theme-light 100%)
+  -webkit-background-clip text
+  -webkit-text-fill-color transparent
+  transition all 0.3s ease
+
+.article-title:hover a
+  background linear-gradient(135deg, $theme-dark 0%, $theme-color 100%)
+  -webkit-background-clip text
+  -webkit-text-fill-color transparent
+
+/* ---- 文章卡片：悬停上浮效果 ---- */
+.article
+  transition transform 0.3s ease, box-shadow 0.3s ease
+  border-radius 12px
+  padding 24px
+  margin-bottom 20px
+
+.article:hover
+  transform translateY(-4px)
+  box-shadow 0 12px 40px rgba(108, 92, 231, 0.12)
+
+/* ---- 代码块：圆角 ---- */
+pre, .codeblock
+  border-radius 10px
+  overflow hidden
+
+/* ---- 按钮/链接：统一主题色 ---- */
+.btn
+  background $theme-color
+  border-color $theme-color
+
+.btn:hover
+  background $theme-dark
+  border-color $theme-dark
+
+a
+  color $theme-color
+
+a:hover
+  color $theme-dark
+
+/* ---- 分类/标签胶囊 ---- */
+.tag
+  display inline-block
+  padding 4px 12px
+  border-radius 20px
+  background rgba(108, 92, 231, 0.08)
+  color $theme-color
+  margin-right 6px
+  margin-bottom 6px
+  font-size 13px
+  transition all 0.2s ease
+
+.tag:hover
+  background $theme-color
+  color #fff
+
+/* ---- 返回顶部按钮：圆形渐变 ---- */
+.back-to-top
+  width 44px
+  height 44px
+  border-radius 50%
+  background linear-gradient(135deg, $theme-color, $theme-light)
+  color #fff
+  box-shadow 0 4px 12px rgba(108, 92, 231, 0.3)
+  transition all 0.3s ease
+
+.back-to-top:hover
+  transform translateY(-2px)
+  box-shadow 0 8px 20px rgba(108, 92, 231, 0.4)
+
+/* ---- 侧边栏头像：圆形 + 光环 ---- */
+.site-author-image
+  border-radius 50%
+  box-shadow 0 4px 20px rgba(108, 92, 231, 0.25)
+  transition transform 0.4s ease
+
+.site-author-image:hover
+  transform scale(1.05) rotate(-3deg)
+
+/* ---- 副标题 ---- */
+.site-subtitle
+  color $theme-light
+  font-weight 300
+  letter-spacing 2px
+
+/* ---- 深色模式适配 ---- */
+[data-theme="dark"]
+  .main-inner
+    background #1e1e2e
+    box-shadow 0 4px 24px rgba(0, 0, 0, 0.3)
+
+  .header
+    background rgba(30, 30, 46, 0.85)
+
+  .article:hover
+    box-shadow 0 12px 40px rgba(0, 0, 0, 0.2)
+
+  .tag
+    background rgba(162, 155, 254, 0.15)
+    color $theme-light
+
+  a
+    color $theme-light
