@@ -10,7 +10,7 @@ title: 我的技术博客
 subtitle: 记录学习、分享思考
 description: 一个关于编程、技术与生活的个人博客
 keywords: [技术博客, 编程, GitHub Pages, Hexo, NexT]
-author: xmlggh                            # ← 替换为你的昵称/真名
+author: ~虹                           # ← 替换为你的昵称/真名
 language: zh-CN
 timezone: Asia/Shanghai
 
