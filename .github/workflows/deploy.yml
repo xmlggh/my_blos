@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write    # ⚠️ 必须是 write，peaceiris 要推 gh-pages 分支
   pages: write
   id-token: write
 
