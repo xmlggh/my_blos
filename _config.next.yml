@@ -620,18 +620,31 @@ comments:
   style: tabs
   # Choose a comment system to be displayed by default.
   # Available values: disqus | disqusjs | livere | gitalk | utterances | isso
-  active:
+  active: giscus
   # Setting `true` means remembering the comment system selected by the visitor.
   storage: true
   # Lazyload all comment systems.
   lazyload: false
   # Modify texts or order for any naves, here are some examples.
   nav:
-    #disqus:
-    #  text: Load Disqus
-    #  order: -1
-    #gitalk:
-    #  order: -2
+    giscus:
+      order: -1
+
+# Giscus Comments
+# For more information: https://giscus.app/zh-CN
+giscus:
+  enable: true
+  repo: xmlggh/my_blos
+  repo_id: R_kgDOWDlb1g
+  category: Announcements
+  category_id: DIC_kwDOWDlb1s4DMcot
+  mapping: pathname
+  reactions_enabled: 1
+  emit_metadata: 0
+  input_position: bottom
+  theme: preferred_color_scheme
+  lang: zh-CN
+  loading: lazy
 
 # Disqus
 # For more information: https://disqus.com
