@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 # ===============================================================
 # 方案: peaceiris/actions-gh-pages → gh-pages 分支
-# 然后 Settings → Pages → Source = Deploy from a branch → gh-pages / (root)
+# 这次在 generate 之前强制验证主题目录存在
 # ===============================================================
 
 on:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write    # peaceiris 需要 write 才能推新分支
+  contents: write
 
 concurrency:
   group: "hexo-pages-build"
@@ -33,21 +33,51 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Debug — 检查环境
+        run: |
+          echo "=== Hexo version ==="
+          npx hexo version || echo "no hexo"
+          echo "=== themes dir ==="
+          ls -la themes/ 2>/dev/null || echo "no themes dir"
+          echo "=== themes/next (top 10 files) ==="
+          ls themes/next/ 2>/dev/null | head -10 || echo "no next theme"
+          echo "=== node_modules/hexo-theme-next exists? ==="
+          ls node_modules/hexo-theme-next/ 2>/dev/null | head -5 || echo "no node theme"
+          echo "=== theme config ==="
+          grep '^theme:' _config.yml || echo "no theme line"
+
+      - name: 确保主题在正确位置
+        run: |
+          # 如果 themes/next 不存在，从 node_modules 复制过来
+          if [ ! -d themes/next ]; then
+            echo "themes/next 不存在，从 node_modules 复制..."
+            mkdir -p themes
+            cp -r node_modules/hexo-theme-next themes/next
+          else
+            echo "themes/next 已存在 ✅"
+          fi
+          ls themes/next/ | head -10
+
       - name: Clean & Generate
         run: |
           npx hexo clean
           npx hexo generate
 
-      - name: Verify build artifacts
+      - name: Debug — 检查构建产物
         run: |
-          echo "=== index.html ==="
-          ls -la public/index.html
-          head -c 200 public/index.html
+          echo "=== public/ 根目录 ==="
+          ls -la public/ | head -20
+          echo "=== index.html 大小 ==="
+          wc -c public/index.html
+          echo "=== index.html 前 200 字节 ==="
+          head -c 200 public/index.html || echo "index empty"
           echo ""
-          echo "=== total files ==="
+          echo "=== about/index.html ==="
+          wc -c public/about/index.html 2>/dev/null || echo "no about"
+          echo "=== posts dir ==="
+          ls public/posts/ 2>/dev/null | head -5 || echo "no posts"
+          echo "=== 总文件数 ==="
           find public -type f | wc -l
-          echo "=== total size ==="
-          du -sh public
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
@@ -55,5 +85,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           publish_branch: gh-pages
-          # 强制全量覆盖，避免上次残留
           force_orphan: true
