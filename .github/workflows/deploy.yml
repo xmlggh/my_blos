@@ -16,8 +16,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: "hexo-pages-build"    # 避免和 GitHub 内置 Pages workflow 冲突
+  cancel-in-progress: false    # 不取消正在跑的，排队等它结束
 
 jobs:
   build-and-deploy:
