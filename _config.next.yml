@@ -331,8 +331,8 @@ mobile_layout_economy: false
 
 # Browser header panel color.
 theme_color:
-  light: "#222"
-  dark: "#222"
+  light: "#0ea5e9"
+  dark: "#0ea5e9"
 
 # Override browsers' default behavior.
 body_scrollbar:
@@ -402,43 +402,31 @@ github_banner:
 # ---------------------------------------------------------------
 
 font:
-  enable: false
+  enable: true
+  host: https://fonts.googleapis.com
 
-  # Uri of fonts host, e.g. https://fonts.googleapis.com (Default).
-  host:
-
-  # Font options:
-  # `external: true` will load this font family from `host` above.
-  # `family: Times New Roman`. Without any quotes.
-  # `size: x.x`. Use `em` as unit. Default: 1 (16px)
-
-  # Global font settings used for all elements inside <body>.
   global:
     external: true
-    family: Lato
+    family: Inter, Helvetica Neue, Helvetica, Arial, sans-serif
     size:
 
-  # Font settings for site title (.site-title).
   title:
     external: true
-    family:
-    size:
+    family: Orbitron, Inter, sans-serif
+    size: 1.5
 
-  # Font settings for headlines (<h1> to <h6>).
   headings:
     external: true
-    family:
+    family: Inter, Helvetica Neue, Helvetica, Arial, sans-serif
     size:
 
-  # Font settings for posts (.post-body).
   posts:
     external: true
-    family:
+    family: Inter, PingFang SC, Microsoft YaHei, sans-serif
 
-  # Font settings for <code> and code blocks.
   codes:
     external: true
-    family:
+    family: JetBrains Mono, Fira Code, Menlo, Monaco, Consolas, monospace
 
 
 # ---------------------------------------------------------------
@@ -616,7 +604,7 @@ motion:
 # Progress bar in the top during page loading.
 # For more information: https://github.com/CodeByZach/pace
 pace:
-  enable: false
+  enable: true
   # All available colors:
   # black | blue | green | orange | pink | purple | red | silver | white | yellow
   color: blue
@@ -628,10 +616,10 @@ pace:
 # Generate a ribbon in your website with HTML5 canvas.
 # For more information: https://github.com/hustcc/ribbon.js
 canvas_ribbon:
-  enable: false
-  size: 300 # The width of the ribbon
-  alpha: 0.6 # The transparency of the ribbon
-  zIndex: -1 # The display level of the ribbon
+  enable: true
+  size: 220 # The width of the ribbon
+  alpha: 0.35 # The transparency of the ribbon
+  zIndex: -2 # The display level of the ribbon
 
 
 # ---------------------------------------------------------------
@@ -791,7 +779,7 @@ firestore:
 # Show Views / Visitors of the website / page with busuanzi.
 # For more information: http://ibruce.info/2015/04/04/busuanzi/
 busuanzi_count:
-  enable: false
+  enable: true
   total_visitors: true
   total_visitors_icon: fa fa-user
   total_views: true

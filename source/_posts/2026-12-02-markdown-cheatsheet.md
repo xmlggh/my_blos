@@ -5,7 +5,7 @@ tags:
   - Markdown
 categories:
   - 参考
-cover: /images/default-cover.png
+cover: /images/cover-markdown.jpg
 excerpt: Hexo + NexT 支持的 Markdown 扩展语法速查，包括代码块、表格、提示框、Tabs、Mermaid 图表等。
 ---
 

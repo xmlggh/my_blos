@@ -8,7 +8,7 @@ tags:
   - GitHub Pages
 categories:
   - 教程
-cover: /images/default-cover.png
+cover: /images/cover-tech-blue.jpg
 excerpt: 本文记录了用 Hexo + NexT + GitHub Pages 搭建个人博客的完整过程，包括环境准备、主题安装、功能配置与自动部署。
 ---
 
