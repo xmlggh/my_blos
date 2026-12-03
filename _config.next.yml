@@ -367,7 +367,7 @@ back2top:
 
 # Reading progress bar（阅读进度条）
 reading_progress:
-  enable: true
+  enable: false
   start_at: left
   position: top
   reversed: false
