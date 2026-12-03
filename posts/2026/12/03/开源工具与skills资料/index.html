@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#0ea5e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0ea5e9" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/my_blos/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/my_blos/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/my_blos/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/my_blos/images/logo.svg" color="#0ea5e9">
+
+<link rel="stylesheet" href="/my_blos/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"xmlggh.github.io","root":"/my_blos/","images":"/my_blos/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"pangu":true,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":{"giscus":{"order":-1}}},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/my_blos/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/my_blos/js/config.js" defer></script>
+
+    <meta name="description" content="整理了一批实用的开源工具与 AI Skills 资料，涵盖文档转换、智能体框架、代码知识图谱等。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="开源工具 &amp; Skills 资料合集">
+<meta property="og:url" content="https://xmlggh.github.io/my_blos/posts/2026/12/03/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E4%B8%8Eskills%E8%B5%84%E6%96%99/index.html">
+<meta property="og:site_name" content="我的技术博客">
+<meta property="og:description" content="整理了一批实用的开源工具与 AI Skills 资料，涵盖文档转换、智能体框架、代码知识图谱等。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T02:00:00.000Z">
+<meta property="article:author" content="~虹">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="资源合集">
+<meta property="article:tag" content="开源工具">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://xmlggh.github.io/my_blos/posts/2026/12/03/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E4%B8%8Eskills%E8%B5%84%E6%96%99/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://xmlggh.github.io/my_blos/posts/2026/12/03/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E4%B8%8Eskills%E8%B5%84%E6%96%99/","path":"posts/2026/12/03/开源工具与skills资料/","title":"开源工具 & Skills 资料合集"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>开源工具 & Skills 资料合集 | 我的技术博客</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
+<script src="/my_blos/js/utils.js" defer></script><script src="/my_blos/js/sidebar.js" defer></script><script src="/my_blos/js/next-boot.js" defer></script><script src="/my_blos/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/my_blos/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/my_blos/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+  <script src="/my_blos/js/third-party/pace.js" defer></script>
+
+
+  
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/my_blos/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/my_blos/atom.xml" title="我的技术博客" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/my_blos/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">我的技术博客</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">记录学习、分享思考</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-首页"><a href="/my_blos/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-关于"><a href="/my_blos/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-标签"><a href="/my_blos/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-分类"><a href="/my_blos/categories/" rel="section"><i class="fa fa-layer-group fa-fw"></i>分类</a></li><li class="menu-item menu-item-归档"><a href="/my_blos/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-订阅"><a href="/my_blos/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-站点地图"><a href="/my_blos/sitemap.xml" rel="section"><i class="fa fa-sitemap fa-fw"></i>站点地图</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86"><span class="nav-number">1.</span> <span class="nav-text">开源工具合集</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="~虹"
+      src="/my_blos/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">~虹</p>
+  <div class="site-description" itemprop="description">一个关于编程、技术与生活的个人博客</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/my_blos/archives/">
+          <span class="site-state-item-count">4</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/my_blos/categories/">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/my_blos/tags/">
+        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/xmlggh" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;xmlggh" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:ghdhxy001@163.com" title="E-Mail → mailto:ghdhxy001@163.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xmlggh.github.io/my_blos/posts/2026/12/03/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7%E4%B8%8Eskills%E8%B5%84%E6%96%99/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/my_blos/images/avatar.jpg">
+      <meta itemprop="name" content="~虹">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的技术博客">
+      <meta itemprop="description" content="一个关于编程、技术与生活的个人博客">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="开源工具 &amp; Skills 资料合集 | 我的技术博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          开源工具 & Skills 资料合集
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-03 10:00:00" itemprop="dateCreated datePublished" datetime="2026-12-03T10:00:00+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/my_blos/categories/%E8%B5%84%E6%BA%90/" itemprop="url" rel="index"><span itemprop="name">资源</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h2 id="开源工具合集"><a href="#开源工具合集" class="headerlink" title="开源工具合集"></a>开源工具合集</h2><ol>
+<li>开源工具</li>
+</ol>
+<p>MinerU是一款能将PDF等文档精准转换为机器可读格式（如Markdown、JSON）的开源工具，已获5.5万GitHub星标。它能处理复杂文档，包括化学结构、公式和乱码表格。项目地址：github.com&#x2F;opendatalab&#x2F;MinerU</p>
+<p>2.everything-claude-code是Anthropic黑客松冠军项目，GitHub地址：github.com&#x2F;affaan-m&#x2F;everything-claude-code。它内置10+专家agent（规划、架构、查漏等），能自动保存上下文进度，支持Win&#x2F;Mac&#x2F;Linux全平台。 <a target="_blank" rel="noopener" href="https://github.com/affaan-m/everything-claude-code">https://github.com/affaan-m/everything-claude-code</a></p>
+<p>3.微软AI Agent课程的GitHub仓库地址是： <a target="_blank" rel="noopener" href="https://github.com/microsoft/ai-agents-for-beginners%EF%BC%8C%E4%B9%9F%E5%8F%AF%E9%80%9A%E8%BF%87%E7%9F%AD%E9%93%BE%E6%8E%A5aka.ms/ai-agents-beginners%E5%BF%AB%E9%80%9F%E8%AE%BF%E9%97%AE%E3%80%82">https://github.com/microsoft/ai-agents-for-beginners，也可通过短链接aka.ms/ai-agents-beginners快速访问。</a></p>
+<p>4.souls.zip平台，它专门收集经过生产验证的AI角色设定，让开发者可以直接使用成熟的”AI灵魂”。</p>
+<p>AI 的输出质量，往往不取决于它集成了多少技能，而在于它是否拥有一个清晰的“灵魂（Soul）”。 什么是 AI 的 Soul？ 简单来说，Soul 是经过生产环境验证的高阶系统提示词（System Prompt&#x2F;Persona）。它不只是简单的任务指令，而是一套完整的身份逻辑、思维模式和交互规范。它定义了 AI “是谁”，从而决定了它“如何思考”与“如何表达”。 为什么身份定义比指令更重要：</p>
+<p>🔹 体验式交互：当 AI 明确了自己的专业身份，它能提供连贯且有深度的服务，而非机械化的问答。</p>
+<p>🎭 🔹 生产力闭环：这些“灵魂”经过了实际业务场景的反复磨合，具备极高的鲁棒性，实现开箱即用。</p>
+<p>✅ 🔹 上下文对齐：通过预设的思维模型，AI 能在复杂任务中保持逻辑一致性，减少幻觉风险。</p>
+<p>🛡️ 与其给 AI 堆砌百种技能，不如为它构建一个精准的身份。</p>
+<p>当 AI 真正理解了自己的角色，它的输出才会具有生命力。</p>
+<p>5.JoyAgent是京东开源的企业级智能体，能直接处理数据分析、报告撰写、PPT生成等复杂任务。最大特点是完全本地部署、不依赖云平台，开箱即用，包含多种专业子智能体，已在京东内部经过1.4万+智能体实战检验。开源地址是 <a target="_blank" rel="noopener" href="https://github.com/jd-opensource/joyagent-jdgenie">https://github.com/jd-opensource/joyagent-jdgenie</a></p>
+<p>6.传统 RAG 暴力切文档，跨段复杂推理易出错，开源项目 PageIndex 给出新解法。 无需向量库，结合视觉大模型 + 树状索引，让 AI 像人类专家般按目录梳理逻辑，金融测试准确率 98.7%，适配需专业知识和多步推理的专业文档处理。 #PageIndex #RAG #AI开发 #大模型应用 #开源项目 #程序员工具PageIndex的GitHub地址： <a target="_blank" rel="noopener" href="https://github.com/VectifyAI/PageIndex">https://github.com/VectifyAI/PageIndex</a></p>
+<p>7.GitNexus，官网地址是gitnexus.vercel.app。这是一个能在浏览器中自动生成代码知识图谱的工具，支持输入GitHub仓库地址进行代码结构可视化分析。GitNexus是零服务器代码智能引擎，能在浏览器中自动生成可交互的代码知识图谱，支持直接提问了解项目架构，代码仅在本地解析无上传风险。GitHub地址：<a target="_blank" rel="noopener" href="https://github.com/abhigyanpatwari/GitNexus">https://github.com/abhigyanpatwari/GitNexus</a></p>
+<p>8.Paperclip是一个开源AI公司操作系统，让你用AI代理自动经营公司。只需设定目标（如月入100万美金MRR），AI会自动组建团队、拆解任务、推进项目。GitHub地址：github.com&#x2F;paperclipai&#x2F;paperclip</p>
+<p>9.Deer-Flow是字节跳动开源的SuperAgent框架，能自主规划流程、调用工具完成复杂任务。典型应用包括向孩子解释MOE概念生成哆啦A梦漫画，或精准定位《傲慢与偏见》求婚场景并剪辑成8秒视频。它将传统AI助手升级为具备多步骤协作能力的执行系统。GitHub地址：github.com&#x2F;bytedance&#x2F;deer-flow，官网：deerflow.tech</p>
+<p>10.这是一个非常成熟的、接近企业级生产可用的 LangGraph 多智能体平台，在“深度研究 + 代码执行 + 多工具 + 自主规划 + 多模态”这条赛道上，已经被很多团队、独立开发着验证，开箱就可以用于复杂任务自动化、研究助手、企业内部知识代理等场景。有需要的小伙伴可以试一下视频中提到的Weaver项目地址是：</p>
+<p>11.DataX 是阿里巴巴开源的一款离线数据同步工具&#x2F;框架，主要用于实现各种异构数据源之间的高效数据同步。它设计之初就是为了解决海量数据在众多不同类型的存储系统（如关系型数据库、大数据平台、NoSQL数据库、文件系统等）之间稳定、高效地流转问题。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/my_blos/tags/AI/" rel="tag"># AI</a>
+              <a href="/my_blos/tags/%E8%B5%84%E6%BA%90%E5%90%88%E9%9B%86/" rel="tag"># 资源合集</a>
+              <a href="/my_blos/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/" rel="tag"># 开源工具</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/my_blos/posts/2026/12/02/markdown-cheatsheet/" rel="prev" title="Markdown 写作速查">
+                  <i class="fa fa-angle-left"></i> Markdown 写作速查
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/my_blos/posts/2026/12/03/AI%E7%BC%96%E7%A8%8B/" rel="next" title="AI 编程">
+                  AI 编程 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">~虹</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+
+
+
+
+
+
+</body>
+</html>
