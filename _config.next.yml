@@ -134,8 +134,8 @@ sidebar:
 
 # Sidebar Avatar
 avatar:
-  # 放在 source/images/ 下，使用默认头像也行
-  url: /images/2.gif
+  # 使用压缩后的静态头像（原 2.gif 为 1.9MB 动图，会导致页面卡顿）
+  url: /images/avatar.jpg
   rounded: true
   rotated: false
 
@@ -623,8 +623,8 @@ comments:
   active: giscus
   # Setting `true` means remembering the comment system selected by the visitor.
   storage: true
-  # Lazyload all comment systems.
-  lazyload: false
+  # Lazyload all comment systems.（延迟加载评论，减少首屏请求）
+  lazyload: true
   # Modify texts or order for any naves, here are some examples.
   nav:
     giscus:
@@ -807,8 +807,8 @@ local_search:
   top_n_per_article: 1
   # Unescape html strings to the readable one.
   unescape: false
-  # 预加载搜索数据，搜索更快
-  preload: true
+  # 不预加载搜索数据，点击搜索时才加载（减少首屏请求）
+  preload: false
 
 
 # ---------------------------------------------------------------
