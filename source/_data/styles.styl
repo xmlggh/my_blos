@@ -30,11 +30,11 @@ body::before
 /* =============================================================
  *  📦 正文区域：圆角 + 轻阴影
  * ============================================================= */
+/* 正文区域：保持 Mist 原生无卡片布局，避免出现内容区边界线 */
 .main-inner
-  border-radius 16px
-  box-shadow 0 2px 16px rgba(0, 0, 0, 0.05)
-  overflow hidden
-  background #fff
+  background transparent
+  box-shadow none
+  border-radius 0
 
 /* =============================================================
  *  🔝 顶部导航：纯色背景（不用 backdrop-filter，Edge 快）
@@ -240,15 +240,15 @@ blockquote
  * ============================================================= */
 .sidebar-inner
   border-radius 14px
-  border 1px solid rgba(14, 165, 233, 0.06)
+  border none
 
 /* =============================================================
  *  🌙 深色模式适配
  * ============================================================= */
 [data-theme="dark"]
   .main-inner
-    background #0f172a
-    box-shadow 0 2px 16px rgba(0, 0, 0, 0.3)
+    background transparent
+    box-shadow none
 
   .header
     background rgba(15, 23, 42, 0.98)
