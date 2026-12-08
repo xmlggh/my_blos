@@ -3,8 +3,22 @@
 {#  适合放需要在页面加载后执行的代码                              #}
 {# =============================================================== #}
 
-{# ---- 🌊 粒子特效（已关闭，改用纯 CSS 星空背景更流畅）---- #}
-{#
+{# ---- 🖼️ 图片懒加载 + 异步解码（全局生效，提升长文加载速度）---- #}
+<script>
+(function () {
+  function lazyImages() {
+    document.querySelectorAll('.post-body img').forEach(function (img) {
+      if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', lazyImages);
+  // 兼容 PJAX 页面切换后新插入的图片
+  document.addEventListener('pjax:success', lazyImages);
+})();
+</script>
+
+{# ---- 以下为已关闭的粒子特效代码（仅保留备份）----
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var canvas = document.createElement('canvas');
